@@ -4,21 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nightfall Division — Weekly TBS Suggestions</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+<link rel="icon" type="image/png" href="assets/badge.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="sky" aria-hidden="true"></div>
+<canvas class="embers" id="embers" aria-hidden="true"></canvas>
+<div class="glow-field" aria-hidden="true"></div>
 
 <nav class="nav-island" id="navIsland">
   <div class="nav-brand">
-    <span class="nav-moon">🌙</span>
+    <img class="nav-badge" src="assets/badge.png" alt="Nightfall Division badge">
     <span class="nav-brand-text">Nightfall Division</span>
   </div>
   <div class="nav-links">
     <button class="nav-link active" data-view="home">Home</button>
     <button class="nav-link" data-view="data">Data</button>
+    <button class="nav-link" data-view="credits">Credits</button>
   </div>
 </nav>
 
@@ -27,6 +29,7 @@
   <!-- HOME VIEW -->
   <section id="view-home" class="view active">
     <div class="hero">
+      <img class="hero-badge" src="assets/badge.png" alt="Nightfall Division badge">
       <p class="eyebrow">A server for TBS leaders</p>
       <h1>Nightfall Division</h1>
       <p class="tagline">Weekly Challenge Suggestions</p>
@@ -64,7 +67,7 @@
     </div>
   </section>
 
-  <!-- DATA VIEW -->
+  <!-- DATA VIEW (single scrolling page) -->
   <section id="view-data" class="view">
     <header class="data-header">
       <div>
@@ -76,30 +79,32 @@
 
     <div class="stat-row" id="statRow"></div>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="leaderboard">Leaderboard</button>
-      <button class="tab-btn" data-tab="accepted">Accepted</button>
-      <button class="tab-btn" data-tab="rejected">Rejected</button>
+    <div class="tabs" id="dataSubNav">
+      <button class="tab-btn active" data-scroll="section-leaderboard">Leaderboard</button>
+      <button class="tab-btn" data-scroll="section-accepted">Accepted</button>
+      <button class="tab-btn" data-scroll="section-rejected">Rejected</button>
     </div>
 
-    <div class="tab-panel active" id="panel-leaderboard">
+    <section class="data-section" id="section-leaderboard">
+      <h2 class="section-title">Leaderboard</h2>
       <div class="leaderboard-grid">
-        <div class="board">
-          <h3>Most accepted</h3>
+        <div class="board board-accept">
+          <h3><span class="board-icon">🏆</span>Most accepted</h3>
           <ol id="board-accepted"></ol>
         </div>
-        <div class="board">
-          <h3>Most rejected</h3>
+        <div class="board board-reject">
+          <h3><span class="board-icon">🪦</span>Most rejected</h3>
           <ol id="board-rejected"></ol>
         </div>
-        <div class="board">
-          <h3>Most submitted overall</h3>
+        <div class="board board-total">
+          <h3><span class="board-icon">📨</span>Most submitted overall</h3>
           <ol id="board-total"></ol>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="tab-panel" id="panel-accepted">
+    <section class="data-section" id="section-accepted">
+      <h2 class="section-title">Accepted suggestions</h2>
       <div class="table-controls">
         <input type="search" id="searchAccepted" placeholder="Search accepted suggestions…" />
       </div>
@@ -109,9 +114,10 @@
           <tbody></tbody>
         </table>
       </div>
-    </div>
+    </section>
 
-    <div class="tab-panel" id="panel-rejected">
+    <section class="data-section" id="section-rejected">
+      <h2 class="section-title">Rejected suggestions</h2>
       <div class="table-controls">
         <input type="search" id="searchRejected" placeholder="Search rejected suggestions…" />
         <select id="filterReason"><option value="">All reasons</option></select>
@@ -121,6 +127,30 @@
           <thead><tr><th>Submitted by</th><th>Topic</th><th>Evaluation</th><th>Message</th></tr></thead>
           <tbody></tbody>
         </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- CREDITS VIEW -->
+  <section id="view-credits" class="view">
+    <div class="hero">
+      <p class="eyebrow">Behind the scenes</p>
+      <h1>Credits</h1>
+      <p class="hero-copy">The people behind this site and the data it runs on.</p>
+    </div>
+
+    <div class="credits-grid">
+      <div class="credit-card">
+        <div class="credit-avatar">💻</div>
+        <h3>Website creator</h3>
+        <p class="credit-name">soy <span class="handle">@soybn</span> <span class="tag tag-blue">Website</span></p>
+        <p class="credit-role">Designed and built this site.</p>
+      </div>
+      <div class="credit-card">
+        <div class="credit-avatar">📋</div>
+        <h3>Google Sheet creator</h3>
+        <p class="credit-name">mars <span class="handle">@that.green.mars</span> <span class="tag tag-green">OP</span></p>
+        <p class="credit-role">Built and maintains the suggestions spreadsheet this data comes from.</p>
       </div>
     </div>
   </section>
